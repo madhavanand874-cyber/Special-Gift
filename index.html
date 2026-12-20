@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe8ef">
+<title>For Yuu Babbe 💗</title>
+<style>
+:root{--rose:#ef6797;--deep:#9d315e;--ink:#59394a;--cream:#fffaf9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Trebuchet MS",serif;background:linear-gradient(145deg,#ffe3ec,#fff5e9 55%,#f7e4f5);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+#floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floater{position:absolute;bottom:-50px;animation:floatUp linear forwards;opacity:.75}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:18px 14px 28px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#a95477;font:12px Arial,sans-serif;letter-spacing:2px;margin:0 5px 12px}
+.track{height:5px;background:#f5c7d7;border-radius:10px;overflow:hidden;margin:0 5px 13px}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9cbb,#cf477e);transition:width .5s}
+.panel{background:#ffffffeb;border:1px solid white;border-radius:28px;box-shadow:0 20px 65px #a43b681c;padding:clamp(23px,5vw,48px);min-height:570px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.panel:before{content:"✿";position:absolute;right:22px;top:12px;color:#ffd0df;font-size:38px;opacity:.65}
+.scene{display:none;animation:enter .65s ease both}
+.scene.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.center{text-align:center}
+.eyebrow{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;color:#bd6688;text-align:center;margin:0 0 14px}
+h1,h2{color:var(--deep);text-align:center;line-height:1.2;margin:8px 0 18px}
+h1{font-size:clamp(36px,8vw,58px)}h2{font-size:clamp(27px,6vw,39px)}
+p{font-size:clamp(16px,2.6vw,18px);line-height:1.75;text-align:center;margin:12px 0}
+.heroIcon{font-size:68px;display:block;text-align:center;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.sub{color:#98677d;font-size:14px}
+.pill{display:inline-block;padding:9px 16px;background:#fff0f5;border-radius:99px;color:#a83f6c;font-size:13px;margin:8px auto}
+.btn{border-radius:99px;padding:14px 23px;background:linear-gradient(135deg,#ff91b4,#d84f83);color:white;font:bold 15px Arial,sans-serif;box-shadow:0 9px 20px #d84f8333;transition:.2s}
+.btn:active{transform:scale(.97)}
+.soft{background:#fff0f5;color:#a83f6c;box-shadow:none}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.actions button:disabled{opacity:.35}
+.nextHint{text-align:center;color:#b27a91;font:12px Arial,sans-serif;margin-top:15px}
+.type{min-height:3.2em}
+.heartBeat{display:inline-block;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.memory{background:#fff1f5;border-radius:18px;padding:16px;margin:17px 0;text-align:center;color:#984768;line-height:1.65}
+.reveal{display:none;margin-top:15px;padding:15px;background:#fff2f6;border-radius:16px;text-align:center;line-height:1.7}
+.choices{display:grid;gap:10px;margin:20px auto;max-width:420px}
+.choice{background:#fff4f7;border:1px solid #f1c1d2;border-radius:16px;padding:15px;color:#96385f;font-size:15px}
+.choice:active{background:#fce0e9}
+.note{font:12px Arial,sans-serif;color:#9c7787;text-align:center;line-height:1.6}
+.signature{font-style:italic;color:#b33d70;font-size:23px;margin-top:20px}
+footer{text-align:center;color:#a56c84;font:11px Arial,sans-serif;padding:14px}
+
+.window-wrap{height:235px;width:min(310px,85%);margin:20px auto 8px;position:relative;perspective:900px;cursor:pointer;filter:drop-shadow(0 16px 16px #a9446b22)}
+.window-glow{position:absolute;inset:12px 16px 25px;background:radial-gradient(circle at 50% 45%,#fff 0,#ffe3ef 45%,#f8a9c5 100%);border:10px solid #bd6b8c;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#a33d68;font-size:40px;text-align:center;line-height:1.2}
+.window-glow span{font:bold 12px Arial,sans-serif;letter-spacing:3px;margin-top:8px}
+.shutter{position:absolute;top:12px;bottom:25px;width:50%;background:repeating-linear-gradient(90deg,#f6b4c9 0 9px,#e88eae 9px 13px);border:8px solid #a94e73;z-index:3;transition:transform 1.15s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.shutter.left{left:16px;transform-origin:left center;border-radius:9px 2px 2px 9px}
+.shutter.right{right:16px;transform-origin:right center;border-radius:2px 9px 9px 2px}
+.window-wrap.opened .shutter.left{transform:rotateY(-115deg)}
+.window-wrap.opened .shutter.right{transform:rotateY(115deg)}
+.window-cross{position:absolute;background:#a94e73;z-index:2;pointer-events:none}
+.window-cross.vertical{top:12px;bottom:25px;width:8px;left:calc(50% - 4px)}
+.window-cross.horizontal{left:16px;right:16px;height:8px;top:calc(50% - 7px)}
+.window-sill{position:absolute;bottom:14px;left:3%;width:94%;height:13px;background:#a94e73;border-radius:7px}
+.window-caption{text-align:center;color:#a44c70;font-size:13px;min-height:22px}
+.big-question{margin:22px 0;padding:22px 16px;border:2px solid #f29abd;border-radius:22px;background:linear-gradient(145deg,#fff0f6,#ffe0eb);box-shadow:0 0 0 6px #ffe9f1,0 13px 30px #d54c8126;text-align:center;animation:questionGlow 2.6s ease-in-out infinite}
+.big-question b{display:block;color:#9d315e;font-size:clamp(21px,4.8vw,29px);line-height:1.45;margin:8px 0}
+.question-tag{display:inline-block;border-radius:99px;background:#d94f82;color:#fff;padding:7px 12px;font:bold 10px Arial,sans-serif;letter-spacing:1.5px}
+.question-spark{font-size:20px;letter-spacing:7px;animation:sparkle 1.8s ease-in-out infinite}
+@keyframes questionGlow{50%{box-shadow:0 0 0 8px #ffe9f1,0 15px 36px #d54c8140}}
+@keyframes sparkle{50%{transform:scale(1.12);filter:brightness(1.2)}}
+.promise-orbit{display:flex;justify-content:center;gap:22px;margin:8px auto 18px}
+.promise-orbit span{font-size:30px;animation:bob 2.2s ease-in-out infinite}
+.promise-orbit span:nth-child(2){animation-delay:.3s}.promise-orbit span:nth-child(3){animation-delay:.6s}.promise-orbit span:nth-child(4){animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(9deg)}}
+.floating-gift{font-size:58px;text-align:center;animation:giftFloat 2.5s ease-in-out infinite}
+@keyframes giftFloat{50%{transform:translateY(-10px) rotate(-7deg)}}
+.nickname-box{margin:16px auto 8px;max-width:440px;background:#fff1f6;border:1px solid #f3c2d3;padding:14px;border-radius:16px;text-align:center}
+.nickname-box label{display:block;color:#974568;font-size:14px;line-height:1.5;margin-bottom:9px}
+.nickname-box input{width:100%;border:1px solid #e8a8bf;border-radius:12px;padding:12px;background:#fff;color:#59394a;font:15px Arial,sans-serif;outline:none}
+.nickname-box input:focus{border-color:#cf4f80;box-shadow:0 0 0 3px #f9d6e2}
+@media(max-width:500px){.wrap{padding:10px}.panel{min-height:590px;border-radius:23px;padding:25px 19px}.actions .btn{padding:12px 18px}}
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+<div class="wrap">
+ <div class="topline"><span>🧿 MADE WITH LOVE</span><span id="count">SURPRISE 01</span></div>
+ <div class="track"><span id="progress"></span></div>
+ <main class="panel">
+  <section class="scene active">
+   <p class="eyebrow">A secret little world, made just for you</p>
+   <h1>Babbu, khidki kholo… 🥺</h1>
+   <p class="sub">Uske paar aapke liye kuch bahut pyaara hai.</p>
+   <div class="window-wrap" id="windowWrap" onclick="openWindow()">
+    <div class="window-glow">💗<br><span>YOU ARE<br>SO SPECIAL</span></div>
+    <div class="shutter left"></div><div class="shutter right"></div>
+    <div class="window-cross vertical"></div><div class="window-cross horizontal"></div><div class="window-sill"></div>
+   </div>
+   <p class="window-caption" id="windowCaption">🪟 Yahan tap karo, meri Babbu…</p>
+   <div class="center"><button class="btn" id="openBtn" onclick="openWindow()">Open Karo Babbu 💌</button></div>
+   <div class="center"><button class="btn soft" id="enterBtn" style="display:none;margin-top:12px" onclick="go(1)">Andar chalo ❤️</button></div>
+   <p class="nextHint">🧿 Nazar na lage meri pyaari Babbu ko</p>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">Just for you</p><span class="heroIcon">🌷</span>
+   <h2>Hiiii meri<br>Babbbuuuu!</h2>
+   <p class="type">Sabse pehle ek baat… aap bahut special ho. Aur aaj main chahta hoon ki aapko ye baat sirf sunai nahi, dil se mehsoos bhi ho.</p>
+   <div class="memory">Aaj ka ye chhota sa surprise, meri taraf se aapke naam. ❤️</div>
+   <p>Bas aaram se dekhna. Har agla page ek chhoti si dil ki baat hai.</p>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">Our little beginning</p><span class="heroIcon">✨</span>
+   <h2>First sight se<br>ab tak…</h2>
+   <p>Jab aapko pehli baar dekha tha na, tabhi kuch alag sa feel hua tha. First-sight wala pyaar shayad wahi tha. 🙈</p>
+   <p>Par ab toh aapse pyaar aur bhi zyada hone laga hai. Aapki smile, aapki baatein aur aapki chhoti-chhoti harkatein… sab yaad reh jaata hai.</p>
+   <div class="memory">Kabhi-kabhi bas aapka naam screen par aa jaaye, toh chehre par smile aa jaati hai. <span class="heartBeat">❤️</span></div>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">A promise from me</p><span class="heroIcon">🫶</span>
+   <h2>Aap kabhi akeli<br>nahi ho</h2>
+   <p>Abhi toh humari journey shuru hui hai, Babbu. Main aapko bahut khush rakhna chahta hoon.</p>
+   <p>Aapka din achha ho toh aapke saath khush hona hai, aur kabhi din bura ho toh aapki baat sunne wala banna hai.</p>
+   <p>Main aisa ladka banna chahta hoon jiske saamne aap bina dare apni har baat keh sako. Aapko kabhi apni feelings chhupani na padein.</p>
+   <div class="memory">Perfect nahi hoon, par aapke liye behtar insaan aur achha partner banne ki poori koshish karunga. 💗</div>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">One little wish</p><span class="heroIcon">🤞</span>
+   <h2>Trust aur loyalty</h2>
+   <p>Mujhe nahi pata aapka last relationship kaisa raha. Main aapke past ko judge nahi karna chahta, na hi usse compare karna chahta hoon.</p>
+   <p>Main bas chahta hoon ki hum dono ek-doosre ke saath sachche aur loyal rahein. Aap mujh par trust karna, main apne actions se us trust ki respect karunga.</p>
+   <div class="memory">Aapki apni life, dreams aur khushiyan bhi utni hi important hain. Main aapko rokna nahi, aapka saath dena chahta hoon. ❤️</div>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">A tiny future dream</p><span class="heroIcon">🌙</span>
+   <h2>Kal ki ek pyaari<br>si tasveer</h2>
+   <p>Kabhi future imagine karta hoon toh sochta hoon—hum saath ghoom rahe hain, favourite food kha rahe hain, chhoti baaton par has rahe hain aur ek-doosre ko mana rahe hain.</p>
+   <p>Life mein mushkilein aayein toh hum ek-doosre ke against nahi, problem ke against khade hon.</p>
+   <div class="memory">Main aapke saath sirf achhe din nahi, har tarah ke din share karna chahta hoon. 💍</div>
+   <p class="sub">Aap mere liye bahut special ho, Sarita Darling.</p>
+  </section>
+
+  <section class="scene">
+   <p class="eyebrow">07 · A little promise</p><span class="heroIcon">🧸</span>
+   <h2>Babbu, aapka khayal rakhunga</h2>
+   <div class="promise-orbit"><span>💗</span><span>🌷</span><span>🫶</span><span>✨</span></div>
+   <p>Main aapka khayal bahut achhe se rakhna chahta hoon. Aapne khana khaya ya nahi, aaj ka din kaisa tha, aap thak toh nahi gayi… aisi chhoti-chhoti baaton mein bhi aapki fikr karna chahta hoon.</p>
+   <p>Aapko har baar strong banne ki zaroorat nahi. Kabhi mann udaas ho toh mere paas apni baat keh dena. Main pehle aapko sununga, phir samajhne ki koshish karunga.</p>
+   <div class="memory">Aapko pyaar ke saath sukoon bhi dena chahta hoon, Babbu. ❤️</div>
+  </section>
+  <section class="scene">
+   <p class="eyebrow">08 · You deserve gentle love</p><span class="heroIcon">🌹</span>
+   <h2>Aapki chhoti khushiyan bhi mere liye special hain</h2>
+   <div class="floating-gift">🎁</div>
+   <p>Main aapko surprise dena chahta hoon, aapki chhoti-chhoti wishes yaad rakhna chahta hoon aur jab aap apne dreams ke peeche bhaago toh sabse aage khade hokar cheer karna chahta hoon.</p>
+   <p>Kabhi disagreement ho bhi jaaye toh respect kam nahi hone dunga. Aapki baat, aapki marzi aur aapki feelings mere liye hamesha important rahengi.</p>
+   <div class="memory">Main har din perfect nahi bana sakta, par har din aapko pyaar aur izzat dene ki koshish zaroor karunga. 🥹</div>
+  </section>
+  <section class="scene">
+   <p class="eyebrow">One last thing, my love</p><span class="heroIcon">💗</span>
+   <h2>My Dear Sarita Darling</h2>
+   <p>Main aapse bahut pyaar karta hoon. Aap respect, care, trust aur dher saara pyaar deserve karti ho.</p>
+   <p><b>Kya aap mere saath apni poori journey chalna chahogi?</b></p>
+   <div class="big-question"><span class="question-tag">💌 MERA SABSE PYAARA SAWAAL</span><div class="question-spark">✨ 💗 ✨</div><b>Kya aap mere hone wale bachchon ki maa banogi?</b><div class="question-spark">🥹❤️🥹</div><span class="sub">Abhi se sharma mat jaana. Ye bas mera pyaara sa future dream hai—koi pressure nahi.</span></div>
+   <p>Ab aapki baari, Babbu. Dil se jo jawab ho, wahi choose karna. 💌</p>
+   <div class="choices">
+    <button class="choice" onclick="sendAnswer('Haan ❤️')">Haan ji, aapke saath ❤️</button>
+    <button class="choice" onclick="sendAnswer('Sharma rahi hoon 🙈')">Abhi sharma rahi hoon 🙈</button>
+    <button class="choice" onclick="sendAnswer('Mujhe thoda waqt chahiye 💗')">Mujhe thoda waqt chahiye 💗</button>
+   </div>
+   <p class="note">Aapka jawab WhatsApp par Madhav ko bhejne ke liye message ready karega. Send dabana mat bhoolna. ❤️</p>
+   <div class="center"><p class="signature">Tumhara pyara Madhav ❤️</p></div>
+   <div class="nickname-box"><label for="nickname">Aur Babbu, aap mujhe kis pyaare nickname se bulaogi? 🙈</label><input id="nickname" type="text" maxlength="40" placeholder="Yahan apna nickname likho…"></div>
+   <div id="sent" class="reveal"></div>
+  </section>
+ </main>
+ <div class="actions">
+  <button class="btn soft" id="back" onclick="go(index-1)" disabled>← Back</button>
+  <button class="btn" id="next" onclick="go(index+1)">Continue ❤️</button>
+ </div>
+ <footer>For Yuu Babbe · Forever and ever 🧿</footer>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let index=0;
+const progress=document.getElementById('progress'),count=document.getElementById('count');
+function go(n){index=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===index));progress.style.width=((index+1)/scenes.length*100)+'%';count.textContent='SURPRISE '+String(index+1).padStart(2,'0');document.getElementById('back').disabled=index===0;document.getElementById('next').style.display=index===0?'none':(index===scenes.length-1?'none':'block');window.scrollTo({top:0,behavior:'smooth'});}
+function openWindow(){
+ const w=document.getElementById('windowWrap'); if(!w)return;
+ w.classList.add('opened');
+ document.getElementById('windowCaption').textContent='Aapke liye pyaar se sajayi hui chhoti si duniya… 💗';
+ document.getElementById('openBtn').style.display='none';
+ document.getElementById('enterBtn').style.display='inline-block';
+}
+async function sendAnswer(answer){
+ const nickname=(document.getElementById('nickname').value||'Abhi nickname soch rahi hoon 🙈').trim();
+ const message='Babbu ka jawab: '+answer+'\\nMadhav ke liye nickname: '+nickname+'\\n\\nFor Yuu Babbe ❤️';
+ const box=document.getElementById('sent'); box.style.display='block';
+ box.innerHTML='<b>Awww Babbu ne jawab de diya! 💗</b><br>Ab Share button dabakar Madhav ko apna jawab aur nickname bhej do. ❤️<br><br><button class="btn" id="shareAnswer">Share my answer 💌</button><br><br><span class="note">WhatsApp choose karke Madhav ko send kar dena.</span>';
+ document.getElementById('shareAnswer').addEventListener('click', async ()=>{
+  if(navigator.share){try{await navigator.share({title:'Babbu ka jawab ❤️',text:message});}catch(e){if(e.name!=='AbortError')fallbackCopy(message,box);}}
+  else{fallbackCopy(message,box);}
+ });
+}
+function fallbackCopy(message,box){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(message).then(()=>{
+     box.insertAdjacentHTML('beforeend','<p><b>Jawab copy ho gaya! ❤️</b><br>Ab WhatsApp par Madhav ko paste karke bhej dena.</p>');
+   }).catch(()=>{box.insertAdjacentHTML('beforeend','<p>Ye jawab copy karke bhej do:<br><b>'+message.replace(/</g,'&lt;')+'</b></p>');});
+ }else{
+   box.insertAdjacentHTML('beforeend','<p>Apna jawab Madhav ko manually bhej dena: <b>'+message.replace(/</g,'&lt;')+'</b></p>');
+ }
+}
+function floatHeart(){const el=document.createElement('span');el.className='floater';el.textContent=['♡','♥','✿','💕','✨'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'%';el.style.fontSize=(15+Math.random()*20)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('floaters').appendChild(el);setTimeout(()=>el.remove(),15000);}
+setInterval(floatHeart,700);go(0);
+</script>
+</body></html>
