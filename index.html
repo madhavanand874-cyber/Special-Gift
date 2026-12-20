@@ -195,24 +195,28 @@ function openWindow(){
  document.getElementById('openBtn').style.display='none';
  document.getElementById('enterBtn').style.display='inline-block';
 }
-async function sendAnswer(answer){
+function sendAnswer(answer){
  const nickname=(document.getElementById('nickname').value||'Abhi nickname soch rahi hoon 🙈').trim();
- const message='Babbu ka jawab: '+answer+'\\nMadhav ke liye nickname: '+nickname+'\\n\\nFor Yuu Babbe ❤️';
- const box=document.getElementById('sent'); box.style.display='block';
- box.innerHTML='<b>Awww Babbu ne jawab de diya! 💗</b><br>Ab Share button dabakar Madhav ko apna jawab aur nickname bhej do. ❤️<br><br><button class="btn" id="shareAnswer">Share my answer 💌</button><br><br><span class="note">WhatsApp choose karke Madhav ko send kar dena.</span>';
- document.getElementById('shareAnswer').addEventListener('click', async ()=>{
-  if(navigator.share){try{await navigator.share({title:'Babbu ka jawab ❤️',text:message});}catch(e){if(e.name!=='AbortError')fallbackCopy(message,box);}}
-  else{fallbackCopy(message,box);}
+ const message='Babbu ka jawab: '+answer+'\nMadhav ke liye nickname: '+nickname+'\n\nFor Yuu Babbe ❤️';
+ const url='https://ig.me/m/_madhav_anand_14';
+ const box=document.getElementById('sent');
+ box.style.display='block';
+ box.innerHTML='<b>Awww Babbu ne jawab de diya! 💗</b><br><br><button class="btn" id="sendAnswerBtn">Send my answer 💌</button>';
+ document.getElementById('sendAnswerBtn').addEventListener('click', async ()=>{
+   let copied=false;
+   try{
+     if(navigator.clipboard && navigator.clipboard.writeText){
+       await navigator.clipboard.writeText(message);
+       copied=true;
+     }
+   }catch(e){}
+   if(copied){
+     box.insertAdjacentHTML('beforeend','<p class="note">Aapka jawab copy ho gaya hai. Chat mein paste karke send kar dena. ❤️</p>');
+   }else{
+     box.insertAdjacentHTML('beforeend','<p class="note">Apna jawab likhkar bhej dena. ❤️</p>');
+   }
+   window.location.href=url;
  });
-}
-function fallbackCopy(message,box){
- if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(message).then(()=>{
-     box.insertAdjacentHTML('beforeend','<p><b>Jawab copy ho gaya! ❤️</b><br>Ab WhatsApp par Madhav ko paste karke bhej dena.</p>');
-   }).catch(()=>{box.insertAdjacentHTML('beforeend','<p>Ye jawab copy karke bhej do:<br><b>'+message.replace(/</g,'&lt;')+'</b></p>');});
- }else{
-   box.insertAdjacentHTML('beforeend','<p>Apna jawab Madhav ko manually bhej dena: <b>'+message.replace(/</g,'&lt;')+'</b></p>');
- }
 }
 function floatHeart(){const el=document.createElement('span');el.className='floater';el.textContent=['♡','♥','✿','💕','✨'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'%';el.style.fontSize=(15+Math.random()*20)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('floaters').appendChild(el);setTimeout(()=>el.remove(),15000);}
 setInterval(floatHeart,700);go(0);
